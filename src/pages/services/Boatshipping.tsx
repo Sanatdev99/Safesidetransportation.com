@@ -112,7 +112,7 @@ const boatServices = [
 	  <ServiceExplore 
 		mainTitle="Boat Shipping" 
 		subTitle="We Can Offer You"
-		centerImage="/images/boat2.jpg"
+		centerImage="/images/boat9.jpg"
 		services={boatServices}
 	   />
 	  <HowItWorks
@@ -124,7 +124,7 @@ const boatServices = [
 			number: "01",
 			title: "Quote & Booking",
 			description: "Initiate your shipment with a personalized quote. Given the complexities of heavy equipment transport, we recommend booking well in advance.Provide us with details about the equipment, including size, weight, and specific transportation needs, along with the pick-up and drop-off locations. Our team will meticulously plan every detail to ensure a smooth operation.",
-			image: "/images/boat.jpg"
+			image: "/images/boat11.jpg"
 		  },
 		  {
 			number: "02",
