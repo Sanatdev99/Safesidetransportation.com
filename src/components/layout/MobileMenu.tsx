@@ -10,7 +10,6 @@ function MobileMenu({ open, onClose }: Props) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const location = useLocation()
 
-  // Prevent scrolling when menu is open
   useEffect(() => {
     if (open) document.body.style.overflow = "hidden"
     else document.body.style.overflow = "unset"
@@ -31,30 +30,25 @@ function MobileMenu({ open, onClose }: Props) {
         open ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       }`}
     >
-      {/* Premium Glassmorphism Background */}
       <div
         onClick={onClose}
         className="absolute inset-0 bg-white/60 backdrop-blur-xl transition-opacity duration-500"
       />
 
-      {/* Modern Menu Panel */}
+      {/* FIXED: Added 'overflow-y-auto' and changed 'justify-center' to 'py-20' */}
       <div
-        className={`relative h-full w-full flex flex-col justify-center px-8 transition-all duration-700 transform ${
+        className={`relative h-full w-full flex flex-col overflow-y-auto py-20 px-8 transition-all duration-700 transform ${
           open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         }`}
       >
-        {/* Close Button - Floating Style */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-8 w-12 h-12 flex items-center justify-center rounded-full bg-black text-white shadow-2xl transition-transform active:scale-90"
+          className="fixed top-6 right-8 w-12 h-12 flex items-center justify-center rounded-full bg-black text-white shadow-2xl transition-transform active:scale-90 z-[110]"
         >
           <i className="fa-solid fa-xmark text-xl"></i>
         </button>
 
-        {/* Navigation Items */}
         <nav className="flex flex-col gap-6">
-          
-          {/* Services Section - NOW AT TOP */}
           <div className="space-y-4">
             <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Expert Solutions</p>
             <button
@@ -89,44 +83,17 @@ function MobileMenu({ open, onClose }: Props) {
 
           <div className="h-[1px] w-full bg-gray-200 my-2" />
 
-          {/* Other Navigation Content */}
           <div className="space-y-1">
             <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold mb-4">Quick Links</p>
-            
-            <button 
-              onClick={() => handleMobileNav("how-it-works")}
-              className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left"
-            >
-              How It Works
-            </button>
-
-            <button 
-              onClick={() => handleMobileNav("rates")}
-              className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left"
-            >
-              Rates
-            </button>
-
-            <button 
-              onClick={() => handleMobileNav("faq")}
-              className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left"
-            >
-              FAQ
-            </button>
-
-            {/* Clickable Phone Number */}
-            <a 
-              href="tel:6309126157" 
-              className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left pt-2"
-            >
-              <span className="text-red-600 mr-2">
-                <i className="fa-solid fa-phone text-2xl"></i>
-              </span>
+            <button onClick={() => handleMobileNav("how-it-works")} className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left">How It Works</button>
+            <button onClick={() => handleMobileNav("rates")} className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left">Rates</button>
+            <button onClick={() => handleMobileNav("faq")} className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left">FAQ</button>
+            <a href="tel:6309126157" className="block text-3xl font-bold text-[#1a2b56] hover:text-red-600 transition-colors text-left pt-2">
+              <span className="text-red-600 mr-2"><i className="fa-solid fa-phone text-2xl"></i></span>
               (630) 912-6157
             </a>
           </div>
 
-          {/* Main CTA */}
           <Link
             to="/get-quote"
             onClick={onClose}
@@ -136,8 +103,8 @@ function MobileMenu({ open, onClose }: Props) {
           </Link>
         </nav>
 
-        {/* Footer info in menu */}
-        <div className="absolute bottom-10 left-8 right-8 flex justify-between items-center text-gray-400">
+        {/* FIXED: Changed 'absolute' to 'relative' and added 'mt-10' */}
+        <div className="relative mt-10 flex justify-between items-center text-gray-400 pb-10">
           <span className="text-xs font-bold uppercase tracking-widest">Safe Side Transportation</span>
           <div className="flex gap-4">
             <i className="fa-brands fa-facebook-f text-lg"></i>
