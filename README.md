@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -71,3 +72,6 @@ export default defineConfig([
   },
 ])
 ```
+=======
+# Safe Side Transportation 🚚 Safe Side Transportation is a modern web application built to help people ship their vehicles nationwide with trust, transparency, and ease. From cars and motorcycles to RVs, boats, and heavy equipment — our platform makes it simple to request quotes, understand costs, and book reliable transport. --- ## ✨ What This Site Offers - **Clear service pages**: Car, Motorcycle, RV & Trailer, Boat, and Heavy Equipment shipping. - **Step‑by‑step guidance**: “How It Works” section explains the process in plain language. - **Real examples**: Delivered vehicles with routes and prices to build trust. - **Transparent pricing**: Average rates and timelines so customers know what to expect. - **Helpful answers**: FAQ sections tailored to each service. --- ## 🛠 Tech Stack - **React + TypeScript** — for a scalable, maintainable frontend. - **Vite** — fast build tool for modern web apps. - **TailwindCSS** — utility‑first styling for responsive design. - **React Router** — smooth navigation across service pages. --- ## 🚀 Getting Started (for developers) Clone the repo and install dependencies: ```bash git clone https://github.com/yourusername/safesidetransportation.git cd safesidetransportation npm install npm run dev
+>>>>>>> 4b6031b2d289a722d553c11b80b045dc20263d60

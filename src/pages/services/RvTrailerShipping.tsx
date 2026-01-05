@@ -119,7 +119,7 @@ RV & Trailer Transportation"
       <HowItWorks
         heading="How Does"
         highlight="VR & Trailer Shipping "
-        subheading="Safe motorcycle transport in 3 simple steps"
+        subheading="3 simple steps to ship your RV or trailer to its destination"
         steps={[
           {
             number: "01",

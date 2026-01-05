@@ -11,9 +11,9 @@ import ServiceExplore from "../../components/sections/ServiceExplore"
 function MotorcycleShipping() {
   const carServices = [
   { 
-	title: "Yacht Hauling", 
-	description: "Tailored handling for yachts, ensuring secure and pristine delivery", 
-	image: "/images/Yacht-Hauling.svg" 
+	title: "Open Motorcycle Shipping", 
+	description: "Affordable, secure motorcycle transport on open trailers, ideal for standard bikes", 
+	image: "/images/exploreopen.jpg" 
   },
   { 
     title: "ATV Shipping", 
@@ -102,7 +102,7 @@ Motorcycle Transportation Services"
       />
       <Testimonials />
       <ServiceExplore 
-        mainTitle="Car Shipping" 
+        mainTitle="Motorcycle shipping" 
         subTitle="We Can Offer You"
         centerImage="/images/bike55.jpg"
         services={carServices}
