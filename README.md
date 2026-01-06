@@ -73,7 +73,7 @@ export default defineConfig([
 ])
 ```
 =======
-#🚚  Safe Side Transportation 
+# 
 Safe Side Transportation is a modern web application built to help people ship their vehicles nationwide with trust, transparency, and ease. 
 From cars and motorcycles to RVs, boats, and heavy equipment — our platform makes it simple to request quotes, understand costs, and book reliable transport. --- ## ✨ What This Site Offers - **Clear service pages**: Car, Motorcycle, RV & Trailer, Boat, and Heavy Equipment shipping.
 - **Step‑by‑step guidance**: “How It Works” section explains the process in plain language. 
