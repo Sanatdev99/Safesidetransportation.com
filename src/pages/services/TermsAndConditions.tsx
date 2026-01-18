@@ -94,8 +94,8 @@ const TermsConditions = () => {
               <p className="font-bold text-[#1a2b56]">Safe Side Transportation Inc.</p>
               <p>4122 Chesapeake Dr, Aurora, IL 60504, United States</p>
               <p><strong>Phone:</strong> (630) 912-6157</p>
-              <p><strong>Email:</strong> info@sstincofficial.com</p>
-              <p><strong>Website:</strong> www.safesidetransportation.com</p>
+              <p><strong>Email:</strong> sstincofficial@gmail.com</p>
+              <p><strong>Website:</strong> www.safesidetransportation.us</p>
             </div>
           </section>
 

@@ -114,8 +114,8 @@ const PrivacyPolicy = () => {
             <div className="space-y-1 text-gray-600">
               <p className="font-bold text-gray-900">Safe Side Transportation Inc.</p>
               <p>4122 Chesapeake Dr, Aurora, IL 60504, United States</p>
-              <p>Email: <a href="mailto:info@sstincofficial.com" className="text-red-600 hover:underline">info@sstincofficial.com</a></p>
-              <p>Website: <a href="https://sstincofficial.com/" className="text-red-600 hover:underline">https://safesidetransportation.com</a></p>
+              <p>Email: <a href="mailto:info@sstincofficial.com" className="text-red-600 hover:underline">sstincofficial@gmail.com</a></p>
+              <p>Website: <a href="https://sstincofficial.com/" className="text-red-600 hover:underline">https://safesidetransportation.us/</a></p>
               <p>Phone: (630) 912-6157</p>
             </div>
           </section>
