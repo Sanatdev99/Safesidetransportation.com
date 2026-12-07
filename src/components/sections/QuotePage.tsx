@@ -88,7 +88,7 @@ const [formData, setFormData] = useState({
 const handleSubmit = async () => {
     setIsSubmitting(true);
     setSubmitError("");
-    // Sends the quote to the Safe Side CRM. The CRM creates the lead and notifies the team on Telegram,
+    // Sends the quote to the Safe Side CRM. The CRM creates the lead and alerts the team by email,
     // so no bot token is needed in the website's code.
     const CRM_URL = import.meta.env.VITE_CRM_LEADS_URL || "https://safe-side-crm.vercel.app/api/leads";
     try {
