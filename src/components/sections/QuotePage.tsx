@@ -25,6 +25,8 @@ const QuotePage = () => {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   
   // API States
   const [makes, setMakes] = useState<string[]>([]);
@@ -85,35 +87,29 @@ const [formData, setFormData] = useState({
 
 const handleSubmit = async () => {
     setIsSubmitting(true);
-    const BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-    const CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
-
-    const vehicleList = vehicles.map((v, i) => 
-      `🚗 Vehicle ${i+1}: ${v.year} ${v.make} ${v.model} (${v.runs === "Yes" ? "Runs" : "Inop"})`
-    ).join("\n");
-
-    const message = `
-🚀 **NEW QUOTE REQUEST**
-📍 From: ${formData.origin}
-🏁 To: ${formData.destination}
-📅 Preference: ${formData.pickupDate} 
-🗓️ Calendar Date: ${formData.selectedCalendarDate || "None"}
-
-${vehicleList}
-
-👤 Customer: ${formData.firstName} ${formData.lastName}
-📞 Phone: ${formData.phone}
-`;
-
+    setSubmitError("");
+    // Sends the quote to the Safe Side CRM. The CRM creates the lead and notifies the team on Telegram,
+    // so no bot token is needed in the website's code.
+    const CRM_URL = import.meta.env.VITE_CRM_LEADS_URL || "https://safe-side-crm.vercel.app/api/leads";
     try {
-      const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      const response = await fetch(CRM_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: "Markdown" }),
+        body: JSON.stringify({
+          ...formData,
+          vehicles: vehicles.map(({ year, make, model, runs, trailerType }) => ({ year, make, model, runs, trailerType })),
+          website: honeypot,
+        }),
       });
+      const data = await response.json().catch(() => ({}));
       if (response.ok) setIsSuccess(true);
-    } catch (e) { console.error("Telegram Error:", e); }
-    finally { setIsSubmitting(false); }
+      else setSubmitError(data.error || "Something went wrong. Please call us at (630) 912-6157.");
+    } catch (e) {
+      console.error("Quote submit error:", e);
+      setSubmitError("We couldn't send your request. Please check your connection or call us at (630) 912-6157.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const removeVehicle = (id: number) => {
@@ -296,6 +292,12 @@ const isStep3Valid = formData.firstName && formData.lastName && formData.email.i
                   *We do not do promotional texts. You’ll be contacted only regarding your quote.
                 </p>
                 {/* --- CONSENT SECTION END --- */}
+
+                {/* Hidden from people; bots that fill every field get ignored */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  value={honeypot} onChange={e => setHoneypot(e.target.value)}
+                  style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+                {submitError && <p className="mt-4 text-sm text-red-600" role="alert">{submitError}</p>}
 
                 <div className="mt-auto pt-8 flex justify-between items-center">
                   <button onClick={() => setStep(2)} className="text-gray-400 font-bold flex items-center gap-1 hover:text-gray-600 cursor-pointer">
