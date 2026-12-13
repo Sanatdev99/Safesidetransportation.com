@@ -1,21 +1,568 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>safe-side-transportation</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Side Transportation Inc | Nationwide car shipping</title>
+<meta name="claude:search" content="A redesigned one-page website for a nationwide car shipping company, with a quote request form, services, a three-step process, average rates and transit times, customer reviews and FAQ. Royal blue and white with a red accent and an illustrated car carrier truck on a highway. Auto transport landing page.">
+<meta name="description" content="Safe Side Transportation Inc: top rated nationwide car shipping. Open and enclosed auto transport, door to door. Call (630) 912-6157 for a free quote.">
+<link rel="icon" type="image/png" href="/new-home/logo-sst.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#1f3fa3;--navy:#0f1f4b;--red:#ff4d4d;
+--bg:light-dark(#ffffff,#0b1533);--alt:light-dark(#f2f5fc,#101d44);--card:light-dark(#ffffff,#14234f);
+--ink:light-dark(#0f1a33,#eef2fb);--muted:light-dark(#4a5672,#a9b4d0);--line:light-dark(#dfe5f2,#24356a);
+--link:light-dark(#1f3fa3,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+a{color:var(--link)}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(64px,9vw,112px) 0}
+.lead{font-size:18px;color:var(--muted);max-width:60ch;margin-top:14px}
+.head{margin-bottom:clamp(32px,5vw,52px)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.red{background:var(--red);color:#fff;box-shadow:0 8px 20px -8px rgba(255,77,77,.7)}.red:hover{background:#ff3636}
+.blue{background:var(--blue);color:#fff}.blue:hover{background:#18348a}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 17px/1.1 Archivo,sans-serif;margin-right:auto}
+.brand svg{width:64px;height:auto;flex:none}
+.brand small{display:block;font:500 12px Inter,sans-serif;color:var(--muted)}
+nav.main{display:flex;gap:4px}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav.main a:hover{background:var(--alt)}
+.tel{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;border-radius:10px;cursor:pointer}
+@media(max-width:1140px){nav.main{display:none}.menu{display:grid;place-items:center}
+ nav.main.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;align-items:stretch;background:var(--bg);padding:10px 16px 18px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+ nav.main.open a{padding:14px 12px;font-size:17px}}
+@media(max-width:620px){.bar .tel span,.bar .btn{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(90deg,rgba(11,21,51,.96) 0%,rgba(11,21,51,.86) 45%,rgba(11,21,51,.3) 100%),url(/new-home/trailers.jpg) center/cover no-repeat #0f1f4b;color:#fff;padding:clamp(48px,7vw,96px) 0;position:relative;overflow:hidden}
+@media(max-width:900px){.hero{background:linear-gradient(180deg,rgba(11,21,51,.7),rgba(11,21,51,.97) 50%),url(/new-home/trailers.jpg) top center/100% auto no-repeat #0b1533}}
+.zipinfo{display:flex;align-items:center;gap:6px;font-size:14px;color:#2e9e5b;font-weight:600;margin-top:6px;min-height:20px}
+.zipinfo.bad{color:#d93636}
+.zipinfo:not(:empty):not(.bad)::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pv{background:light-dark(#fff6e0,#3a2f10);color:light-dark(#6b4e00,#ffd98a);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;text-align:left}
+.sumlist{text-align:left;background:var(--alt);border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:15px;display:grid;gap:4px}
+.step img{width:100%;height:150px;object-fit:contain;margin-bottom:18px}
+.brand img{width:76px;height:auto;flex:none}
+footer .brand img{background:#fff;border-radius:10px;padding:5px 7px;width:84px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02}
+.hero .lead{color:#c9d4f2;font-size:clamp(17px,1.6vw,20px)}
+.hero .lead b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:#dfe6fb;font-weight:500;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:22px;height:22px;color:#7fd39b;flex:none}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* quote card */
+.quote{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.quote h2{font-size:26px}
+.quote>p{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps span{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.steps span.on{background:var(--blue)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus{border-color:var(--blue);outline:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--alt);padding:4px;border-radius:12px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;display:grid;place-items:center;min-height:42px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg input:checked+label{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg input:focus-visible+label{outline:3px solid #8fb0ff}
+.qnav{display:flex;gap:10px;margin-top:18px}.qnav .btn{flex:1}
+.pane[hidden]{display:none}
+.done{text-align:center;padding:10px 0}
+.done>svg{width:56px;height:56px;margin:0 auto 12px;color:#2e9e5b}
+.done p{color:var(--muted);margin:8px 0 18px}
+.err{color:#d93636;font-size:14px;margin-top:10px;min-height:1em}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* features */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(15,31,75,.45)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:light-dark(#e8eefc,#1c2f66);color:var(--link);margin-bottom:18px}
+.ico svg{width:28px;height:28px}
+.card p{color:var(--muted);margin-top:8px}
+.alt{background:var(--alt)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:800 19px Archivo,sans-serif;display:grid;place-items:center;margin-bottom:18px}
+.step p{color:var(--muted);margin-top:10px}
+
+/* rates */
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--muted);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.rates{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.route{font-weight:600}
+.route small{display:block;color:var(--muted);font-weight:500}
+.track{height:12px;background:var(--alt);border-radius:12px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#4f74e0);border-radius:12px}
+.price{font:800 22px Archivo,sans-serif;text-align:right;white-space:nowrap}
+.price small{display:block;font:500 13px Inter,sans-serif;color:var(--muted)}
+@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;grid-row:2}}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+@media(max-width:900px){.deliv{grid-template-columns:minmax(0,1fr)}}
+.dv{background:var(--navy);color:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.dv img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dv .in{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.dv h3{font-size:19px}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;color:#c9d4f2}
+.leg i{width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.leg i.e{background:var(--red);border-color:var(--red)}
+.dv .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+.dv .foot b{font:800 26px Archivo,sans-serif}
+.dv a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+
+/* reviews */
+.rv-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{border-color:var(--blue)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.rv{flex:0 0 min(380px,86%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.stars{color:#f5b100;letter-spacing:2px;font-size:18px}
+.rv blockquote{margin:0;flex:1}
+.who{display:flex;align-items:center;gap:12px;font-weight:600}
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:var(--alt)}
+.who small{display:block;font-weight:500;color:var(--muted)}
+.gl{margin-top:8px}
+
+/* more services */
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.more{grid-template-columns:minmax(0,1fr)}}
+.more a{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.more a img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .3s}
+.more a:hover img{transform:scale(1.04)}
+.more a span{padding:16px 18px;display:flex;justify-content:space-between;gap:8px}
+.more a:hover{border-color:var(--blue)}
+.more .ico{margin:0;width:46px;height:46px;flex:none}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:700 18px/1.35 Archivo,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 Inter,sans-serif;color:var(--link);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 22px;max-width:62ch}
+
+/* final cta */
+.final{background:var(--blue);color:#fff;text-align:center}
+.final .lead{color:#dbe4ff;margin-inline:auto}
+.final .cta{justify-content:center}
+.final .ghost{color:#fff}
+
+footer{background:var(--navy);color:#c9d4f2;padding:56px 0 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:900px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer h4{color:#fff;margin:0 0 14px;font:700 16px Archivo,sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:#c9d4f2;text-decoration:none}footer a:hover{color:#fff}
+footer .brand{color:#fff;margin-bottom:14px}
+.soc{display:flex;gap:10px;margin-top:16px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.soc svg{width:20px;height:20px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;font-size:14px}
+.legal div{display:flex;gap:18px}
+
+/* mobile call bar */
+.callbar{display:none}
+@media(max-width:620px){.callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}.callbar .btn{flex:1;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}footer{padding-bottom:96px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".2"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z" fill="currentColor"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Safe Side Transportation Inc, home"><img src="/new-home/logo-sst.png" alt="SST logo" width="76" height="40"><span>Safe Side Transportation<small>Nationwide auto transport</small></span></a>
+  <nav class="main" id="nav" aria-label="Main">
+   <a href="#services">Services</a><a href="#how">How it works</a><a href="#rates">Average rates</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="tel" href="tel:+16309126157"><svg width="18" height="18"><use href="#phone"/></svg><span>(630) 912-6157</span></a>
+  <a class="btn red" href="#quote">Get a free quote</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap grid">
+  <div>
+   <h1>Top rated nationwide car shipping, to anywhere</h1>
+   <p class="lead">Save <b>up to 25%</b> on your car shipping costs with Safe Side Transportation Inc. Open or enclosed, door to door, coast to coast.</p>
+   <div class="cta">
+    <a class="btn red" href="#quote">Calculate shipping cost</a>
+    <a class="btn ghost" href="tel:+16309126157"><svg width="18" height="18"><use href="#phone"/></svg>(630) 912-6157</a>
+   </div>
+   <ul class="trust">
+    <li><svg><use href="#check"/></svg>5-star support</li>
+    <li><svg><use href="#check"/></svg>Insured drivers</li>
+    <li><svg><use href="#check"/></svg>Great prices</li>
+   </ul>
+  </div>
+
+  <div class="quote" id="quote">
+   <h2>Get your free quote</h2>
+   <p>Three quick steps. No obligation.</p>
+   <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+   <form id="qf" novalidate>
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="pane" data-step="0">
+     <div class="f">
+      <div><label for="yr">Year</label><input id="yr" inputmode="numeric" placeholder="2021" maxlength="4" list="yrs" required><datalist id="yrs"></datalist></div>
+      <div><label for="mk">Make</label><input id="mk" placeholder="Toyota" list="mks" autocomplete="off" required><datalist id="mks"></datalist></div>
+      <div class="full"><label for="md">Model</label><input id="md" placeholder="Camry" list="mds" autocomplete="off" required><datalist id="mds"></datalist></div>
+      <div><label>Does it run?</label><div class="seg"><input type="radio" name="run" id="r1" value="Yes" checked><label for="r1">Yes</label><input type="radio" name="run" id="r2" value="No"><label for="r2">No</label></div></div>
+      <div><label>Trailer type</label><div class="seg"><input type="radio" name="tr" id="t1" value="Open" checked><label for="t1">Open</label><input type="radio" name="tr" id="t2" value="Enclosed"><label for="t2">Enclosed</label></div></div>
+     </div>
+    </div>
+    <div class="pane" data-step="1" hidden>
+     <div class="f">
+      <div class="full"><label for="from">Pickup ZIP code</label><input id="from" inputmode="numeric" maxlength="5" placeholder="60504" autocomplete="postal-code" required><div class="zipinfo" id="from-i" aria-live="polite"></div></div>
+      <div class="full"><label for="to">Delivery ZIP code</label><input id="to" inputmode="numeric" maxlength="5" placeholder="33101" autocomplete="off" required><div class="zipinfo" id="to-i" aria-live="polite"></div></div>
+      <div class="full"><label for="dt">First available pickup date <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="dt" type="date"></div>
+     </div>
+    </div>
+    <div class="pane" data-step="2" hidden>
+     <div class="f">
+      <div><label for="fn">First name</label><input id="fn" autocomplete="given-name" required></div>
+      <div><label for="ln">Last name</label><input id="ln" autocomplete="family-name" required></div>
+      <div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required></div>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+     </div>
+     <p class="small">By sending, you agree that a Safe Side agent may call, text or email you about your quote.</p>
+    </div>
+    <div class="pane done" data-step="3" hidden>
+     <svg viewBox="0 0 24 24"><use href="#check"/></svg>
+     <p class="pv" id="pv" hidden>Preview only: nothing was sent from this preview. On your live website this request goes straight into your CRM.</p>
+     <h3 id="okh">Thank you! Your request was sent.</h3>
+     <p id="sum"></p>
+     <div class="sumlist" id="sl"></div>
+     <div class="qnav"><a class="btn blue" href="tel:+16309126157"><svg width="18" height="18"><use href="#phone"/></svg>Call (630) 912-6157</a></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="qnav" id="qnav">
+     <button type="button" class="btn ghost" id="back" hidden>Back</button>
+     <button type="submit" class="btn red" id="next">Continue</button>
+    </div>
+   </form>
+  </div>
+ </div>
+
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <div class="head center"><h2>Car shipping options for every vehicle</h2><p class="lead">From daily drivers to rare classics, we match your vehicle with the right carrier and trailer.</p></div>
+  <div class="cards" id="svc"></div>
+  <div class="center" style="margin-top:36px"><a class="btn blue" href="#quote">Get free quotes</a></div>
+ </div>
+</section>
+
+<section class="alt" id="how">
+ <div class="wrap">
+  <div class="head center"><h2>How car shipping works</h2><p class="lead">Three simple steps to get your car to its destination.</p></div>
+  <div class="how" id="steps"></div>
+  <div class="center" style="margin-top:36px"><a class="btn red" href="#quote">Set up my shipment</a></div>
+ </div>
+</section>
+
+<section id="rates">
+ <div class="wrap">
+  <div class="head"><h2>How much does it cost to ship a car?</h2><p class="lead">Average prices on popular routes. Your exact price depends on distance, vehicle size, trailer type, season and demand.</p></div>
+  <div class="tabs" role="tablist" aria-label="Rates view">
+   <button role="tab" id="tab-c" aria-selected="true" aria-controls="rt">Shipping distance</button>
+   <button role="tab" id="tab-t" aria-selected="false" aria-controls="rt">Transit time</button>
+  </div>
+  <div class="rates" id="rt" role="tabpanel"></div>
+  <p class="note" id="rnote"></p>
+
+  <div class="deliv" id="deliv"></div>
+ </div>
+</section>
+
+<section class="alt" id="reviews">
+ <div class="wrap">
+  <div class="head rv-top">
+   <div><h2>What our customers say</h2><p class="lead">Real reviews from customers on Google.</p></div>
+   <div class="arrows"><button id="prev" aria-label="Previous reviews"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="nextr" aria-label="Next reviews"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Customer reviews"></div>
+  <a class="gl" href="https://www.google.com/search?q=safe+side+transportation+inc">Read all reviews on Google</a>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="head center"><h2>We ship more than cars</h2><p class="lead">Motorcycles, RVs, boats and heavy equipment, moved by experienced carriers.</p></div>
+  <div class="more" id="more"></div>
+ </div>
+</section>
+
+<section class="alt" id="faq">
+ <div class="wrap faq">
+  <div><h2>Frequently asked questions</h2><p class="lead">Still have a question? Our team is happy to help.</p><div class="cta"><a class="btn blue" href="tel:+16309126157"><svg width="18" height="18"><use href="#phone"/></svg>(630) 912-6157</a></div></div>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <h2>Ready to ship your car?</h2>
+  <p class="lead">Get a free, no-obligation quote in minutes, or call and talk to a shipping agent today.</p>
+  <div class="cta"><a class="btn red" href="#quote">Get an instant quote</a><a class="btn ghost" href="tel:+16309126157">Call +1 (630) 912-6157</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <a class="brand" href="#top"><img src="/new-home/logo-sst.png" alt="SST logo" width="76" height="40"><span>Safe Side Transportation Inc</span></a>
+    <p>Top rated nationwide car shipping, to anywhere.</p>
+    <div class="soc">
+     <a href="https://www.facebook.com/p/Safe-Side-Transportation-Inc-100090316893051/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+     <a href="https://x.com/SSTINCOFFICIAL" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+     <a href="https://www.instagram.com/safesidetransportation/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </div>
+   </div>
+   <div><h4>Services</h4><ul>
+    <li><a href="#services">Car shipping</a></li>
+    <li><a href="/services/motorcycle-shipping">Motorcycle shipping</a></li>
+    <li><a href="/services/rv-trailer-shipping">RV &amp; trailer shipping</a></li>
+    <li><a href="/services/boat-shipping">Boat shipping</a></li>
+    <li><a href="/services/heavy-equipment-shipping">Heavy equipment shipping</a></li>
+   </ul></div>
+   <div><h4>Quick links</h4><ul>
+    <li><a href="#how">How it works</a></li><li><a href="#rates">Average rates</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Get a quote</a></li>
+   </ul></div>
+   <div><h4>Contact us</h4><ul>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=4122+Chesapeake+Dr,+Aurora,+IL+60504">4122 Chesapeake Dr<br>Aurora, IL 60504</a></li>
+    <li><a href="tel:+16309126157">(630) 912-6157</a></li>
+    <li><a href="mailto:info@sstincofficial.com">info@sstincofficial.com</a></li>
+   </ul></div>
+  </div>
+  <div class="legal">
+   <span>© <span id="yr2">2026</span> Safe Side Transportation Inc. All rights reserved.</span>
+   <div><a href="/privacy-policy">Privacy policy</a><a href="/terms-and-condition">Terms and conditions</a></div>
+  </div>
+ </div>
+</footer>
+
+<div class="callbar"><a class="btn blue" href="tel:+16309126157"><svg width="18" height="18"><use href="#phone"/></svg>Call</a><a class="btn red" href="#quote">Free quote</a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const I={
+ open:'<path d="M2 17h20M4 17l2-5h12l2 5M7 12l1.5-3h7L17 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>',
+ classic:'<path d="M3 15c0-2 1-3 3-3.5L8.5 8h7l2.5 3.5c2 .5 3 1.5 3 3.5v2H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="2" fill="currentColor"/><circle cx="16.5" cy="17" r="2" fill="currentColor"/>',
+ enclosed:'<rect x="2" y="5" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9h3.5l2.5 3v4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/><circle cx="18" cy="18" r="1.8" fill="currentColor"/>',
+ luxury:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ cross:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/>',
+ inop:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ moto:'<circle cx="5.5" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16l4-6h5l4 6M12 10l-2-4h-2M14.5 10l1.5-3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ rv:'<rect x="2" y="5" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 9h1.5L22 12v4h-3M5 9h4v3H5zM12 9h3v7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/><circle cx="16" cy="18" r="1.8" fill="currentColor"/>',
+ boat:'<path d="M3 15h18l-3 4H6zM12 3v12M12 4l6 8h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ heavy:'<path d="M2 18h12v-5H8l-2-4H3v9zM14 13l3-6 4 2-2 4M17 7l-1-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5" cy="19" r="1.6" fill="currentColor"/><circle cx="11" cy="19" r="1.6" fill="currentColor"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+
+$('#svc').innerHTML=[
+ ['open','Open car shipping','Cost-effective, reliable auto transport on open trailers for all vehicle types.'],
+ ['classic','Classic car shipping','Dedicated transport for vintage cars, preserving their pristine condition.'],
+ ['enclosed','Enclosed car shipping','Secure, fully insured transport in covered trailers, perfect for high-value vehicles.'],
+ ['luxury','Luxury & exotic car shipping','Custom shipping with extensive insurance for luxury and exotic vehicles.'],
+ ['cross','Cross country car shipping','Premier nationwide vehicle transport offering door-to-door service.'],
+ ['inop','Inoperable car shipping','Expert transport for non-operational vehicles, ensuring safe handling.']
+].map(([k,t,d])=>`<article class="card"><div class="ico">${ic(k)}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+$('#steps').innerHTML=[
+ ['Quote & booking','Begin with a simple quote. Submit your vehicle details and preferred pickup and delivery locations. We create a customized quote and guide you through booking. Once confirmed, we arrange everything for a smooth transit.'],
+ ['Car pick-up','The assigned reliable carrier arrives as scheduled to collect your vehicle. You receive regular updates and carrier details for peace of mind, and your vehicle is handled with care.'],
+ ['Reunite with your ride','As delivery nears, our dedicated dispatcher arranges the drop-off. Inspect your vehicle on arrival, complete any paperwork, and let us know how we did. If there is any new damage, your shipping agent will help you submit a claim.']
+].map(([t,d],i)=>`<article class="step"><img src="/new-home/${['Quote-Booking','Car-Pick-up','Reunite-With-Your-Ride'][i]}.svg" alt="" loading="lazy"><div class="num">${i+1}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const cost=[['Los Angeles, CA','New York, NY',1850,.66],['New York, NY','Chicago, IL',400,.51],['Chicago, IL','Miami, FL',650,.53],['Miami, FL','Dallas, TX',450,.52],['Dallas, TX','Boston, MA',875,.49],['Boston, MA','Seattle, WA',2050,.70],['Seattle, WA','Los Angeles, CA',725,.58]];
+const time=[['0 – 799 miles',1,2],['800 – 1,499 miles',2,4],['1,500 – 2,399 miles',4,6],['2,400 miles and up',6,10]];
+function rates(v){
+ const c=v==='c';
+ $('#tab-c').setAttribute('aria-selected',c);$('#tab-t').setAttribute('aria-selected',!c);
+ $('#rt').innerHTML=c?cost.map(([a,b,p,m])=>`<div class="row"><div class="route">${a} → ${b}</div><div class="track"><i style="width:${p/2050*100}%"></i></div><div class="price">$${p.toLocaleString()}<small>$${m.toFixed(2)} per mile</small></div></div>`).join('')
+  :time.map(([d,a,b])=>`<div class="row"><div class="route">${d}</div><div class="track"><i style="width:${b/10*100}%"></i></div><div class="price">${a} – ${b} days<small>average transit</small></div></div>`).join('');
+ $('#rnote').textContent=c?'Average cost for an open-trailer shipment of a standard sedan. Prices vary with season and demand.':'*Average transit time once your vehicle is picked up. Carriers typically cover 400 to 500 miles per day.';
+}
+$('#tab-c').onclick=()=>rates('c');$('#tab-t').onclick=()=>rates('t');rates('c');
+
+$('#deliv').innerHTML='<h3 style="grid-column:1/-1;font-size:24px">Vehicles we delivered</h3>'+[
+ ['Plymouth Barracuda','Houston, TX','Chicago, IL',750,'Mustang'],['Cadillac Escalade-V ESV','Los Angeles, CA','Miami, FL',1750,'Cadilac'],['Tesla Model 3','San Francisco, CA','Denver, CO',950,'Tesla']
+].map(([v,a,b,p,im])=>`<article class="dv"><img src="/new-home/${im}.jpg" alt="${v}" loading="lazy"><div class="in"><h3>${v}</h3><div class="leg"><i></i><span>${a}</span><i class="e"></i><span>${b}</span></div><div class="foot"><b>$${p.toLocaleString()}</b><a href="#quote">Book now →</a></div></div></article>`).join('');
+
+const rv=[
+ ['Temur Javashvili','temur','Good jobs guys. A+ service!!! This is the second time I have used Safe Side Transportation INC to ship a car. My rep, Tom Harris, was amazing and in constant communication with me.'],
+ ['Jill Jensen','jill','Absolutely recommend. I shipped from Chicago to Savannah. The communication with Thomas was excellent. My Z3 arrived safely and on time. I would definitely use this company again.'],
+ ['Andrew','andrewfull','Safe Side brought my camper 600 miles on the exact pick up and drop off day I requested. Even dropped it right on the new permanent spot. Great work.'],
+ ['Lacey Sablan','lacey','We had Safe Side transport our Buick from Kansas to North Carolina this past weekend. The reps at Safe Side were very helpful and the transport team was excellent. I would highly recommend them.'],
+ ['Damion Gastelum','damion1','Enzo was great in handling my request. He was very honest about rates and quick to respond with updates. Enzo saw the transaction the whole way through.'],
+ ['Lucasse Pambou','lucasse','Enzo Kane was very professional and communicative throughout the whole process in getting my 2017 Infiniti QX80 to its destination. I won’t hesitate to use Safe Side Transportation Inc in the future.'],
+ ['Robert J','robert','I was pleased with the car shipping service provided by this company. The team was professional and efficient, and my car arrived in good condition and on time. Their pricing was also reasonable.'],
+ ['Sean Knapp Fitness','sean','Alan West was 100% the reason I felt that shipping my cars was the best option. He went out of his way, over and beyond, to work with me and make sure I had a great transporter.'],
+ ['Rasha Alaghafit','rasha','I had the best experience with Adam. He is on time and very professional. I really advise you to do business with him.'],
+ ['Yaneisy Benítez','yaneisy','Great job! The broker Andrew Jones was very professional and attentive, we had excellent communication. We look forward to working with this company again!'],
+ ['Madeline Pagan Carr','madeline','I was so impressed with Adam. His professionalism and patience. He did great and kept communicating with me.']
+];
+$('#rail').innerHTML=rv.map(([n,f,t],i)=>`<article class="rv"><div class="stars" aria-label="Google review">★★★★★</div><blockquote>“${t}”</blockquote><div class="who"><img class="av" src="/new-home/rv-${f}.jpg" alt="" loading="lazy"><span>${n}<small>Google review</small></span></div></article>`).join('');
+const rail=$('#rail'),step=()=>rail.querySelector('.rv').offsetWidth+20;
+$('#prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+$('#nextr').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#nextr').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+
+$('#more').innerHTML=[
+ ['motorcycle-shipping','Motorcycle shipping','motorcycle-shipping'],['rvtrailerhero','RV & trailer shipping','rv-trailer-shipping'],['boat','Boat shipping','boat-shipping'],['heavyequipment','Heavy equipment shipping','heavy-equipment-shipping']
+].map(([im,t,u])=>`<a href="/services/${u}"><img src="/new-home/${im}.jpg" alt="${t}" loading="lazy"><span>${t}<span aria-hidden="true" style="padding:0;color:var(--link)">→</span></span></a>`).join('');
+
+$('#faqs').innerHTML=[
+ ['What types of vehicles can you ship?','We can ship virtually any vehicle that rolls, rides, or can be towed. From everyday sedans and SUVs to heavy-duty trucks, luxury and exotic cars, and cherished classics, even motorcycles, RVs, boats, and non-running vehicles. If it looks like a car or is towable, Safe Side Transportation has the equipment and expertise to move it safely nationwide.'],
+ ['How is the cost of shipping a car determined?','Pricing depends on distance, vehicle size and weight, transport type, seasonality, and current demand.'],
+ ['Can I put personal items inside my car?','Yes, personal items up to 100 lbs are allowed. They must be secured below window level and disclosed in advance.'],
+ ['How should I prepare my car for shipping?','Clean the vehicle, document existing damage, disable alarms, remove personal items, and keep fuel under 1/4 tank.'],
+ ['How long does car shipping take?','Carriers typically travel 400 to 500 miles per day. Cross-country shipments usually take 7 to 14 days.']
+].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* menu */
+const nav=$('#nav'),mb=$('#menu');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+/* quote form */
+const CRM='https://safe-side-crm.vercel.app/api/leads';
+const live=/(^|\.)safesidetransportation\.(us|com)$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+let s=0,busy=false;const panes=[...document.querySelectorAll('.pane')],bars=[...document.querySelectorAll('.steps span')];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=id=>$('#'+id).value.trim();
+const digits=x=>x.replace(/\D/g,'');
+
+/* ZIP -> state, instant, from the first three digits */
+const Z3=[[5,5,'NY'],[6,7,'PR'],[8,8,'VI'],[9,9,'PR'],[10,27,'MA'],[28,29,'RI'],[30,38,'NH'],[39,49,'ME'],[50,54,'VT'],[55,55,'MA'],[56,59,'VT'],[60,69,'CT'],[70,89,'NJ'],[100,149,'NY'],[150,196,'PA'],[197,199,'DE'],[200,200,'DC'],[201,201,'VA'],[202,205,'DC'],[206,219,'MD'],[220,246,'VA'],[247,268,'WV'],[270,289,'NC'],[290,299,'SC'],[300,319,'GA'],[320,339,'FL'],[341,349,'FL'],[350,369,'AL'],[370,385,'TN'],[386,397,'MS'],[398,399,'GA'],[400,427,'KY'],[430,459,'OH'],[460,479,'IN'],[480,499,'MI'],[500,528,'IA'],[530,549,'WI'],[550,567,'MN'],[569,569,'DC'],[570,577,'SD'],[580,588,'ND'],[590,599,'MT'],[600,629,'IL'],[630,658,'MO'],[660,679,'KS'],[680,693,'NE'],[700,714,'LA'],[716,729,'AR'],[730,731,'OK'],[733,733,'TX'],[734,749,'OK'],[750,799,'TX'],[800,816,'CO'],[820,831,'WY'],[832,838,'ID'],[840,847,'UT'],[850,865,'AZ'],[870,884,'NM'],[885,885,'TX'],[889,898,'NV'],[900,961,'CA'],[967,968,'HI'],[969,969,'GU'],[970,979,'OR'],[980,994,'WA'],[995,999,'AK']];
+const SN={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico',VI:'U.S. Virgin Islands',GU:'Guam'};
+const stateOf=z=>{const n=+z.slice(0,3);const r=Z3.find(([a,b])=>n>=a&&n<=b);return r?r[2]:null};
+const place={from:null,to:null};
+function zip(id){
+ const el=$('#'+id),info=$('#'+id+'-i');
+ el.addEventListener('input',async()=>{
+  el.value=digits(el.value).slice(0,5);const z=el.value;place[id]=null;info.classList.remove('bad');
+  if(z.length<3){info.textContent='';return}
+  const st=stateOf(z);
+  if(!st){info.textContent='Please check this ZIP code';info.classList.add('bad');return}
+  info.textContent=SN[st]+(z.length===5?'':'…');
+  if(z.length<5)return;
+  place[id]={zip:z,state:st,city:''};
+  try{const r=await fetch('https://api.zippopotam.us/us/'+z);if(el.value!==z)return;
+   if(r.ok){const j=await r.json(),pl=j.places&&j.places[0];if(pl){place[id]={zip:z,state:pl['state abbreviation'],city:pl['place name']};info.textContent=pl['place name']+', '+pl['state abbreviation']+' '+z}}
+   else if(r.status===404){info.textContent='We could not find this ZIP code';info.classList.add('bad');place[id]=null}
+  }catch(e){/* offline or blocked: the state from the prefix is enough */}
+ });
+}
+zip('from');zip('to');
+const label=id=>{const p=place[id];return p?[p.city,p.state].filter(Boolean).join(', ')+' '+p.zip:v(id)};
+
+/* year, make and model suggestions (NHTSA's free vehicle database) */
+const Y=new Date().getFullYear()+1;$('#yrs').innerHTML=Array.from({length:60},(_,i)=>`<option value="${Y-i}">`).join('');
+const opts=(id,a)=>$('#'+id).innerHTML=a.slice(0,400).map(x=>`<option value="${esc(x)}">`).join('');
+fetch('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json').then(r=>r.json()).then(j=>opts('mks',[...new Set(j.Results.map(x=>x.MakeName.trim()))].sort())).catch(()=>{});
+let mt;const models=()=>{clearTimeout(mt);mt=setTimeout(()=>{const y=v('yr'),m=v('mk');if(!/^\d{4}$/.test(y)||!m)return;
+ fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(m)}/modelyear/${y}?format=json`).then(r=>r.json()).then(j=>opts('mds',[...new Set(j.Results.map(x=>x.Model_Name))].sort())).catch(()=>{})},400)};
+$('#yr').addEventListener('input',models);$('#mk').addEventListener('input',models);
+
+/* phone formatting */
+$('#ph').addEventListener('input',e=>{let d=digits(e.target.value);if(d.length===11&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);
+ e.target.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d});
+
+function show(){panes.forEach((p,i)=>p.hidden=i!==s);bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(s,2)));$('#back').hidden=s===0||s===3;$('#qnav').hidden=s===3;$('#next').textContent=busy?'Sending…':s===2?'Get my quote':'Continue';$('#next').disabled=busy}
+$('#back').onclick=()=>{s--;$('#err').textContent='';show()};
+function check(){
+ for(const i of panes[s].querySelectorAll('input[required]')){
+  const x=i.value.trim(),name=i.labels[0].textContent.replace(/\(.*\)/,'').trim().toLowerCase();
+  if(!x)return[i,'Please fill in '+name+'.'];
+  if(i.id==='yr'&&!/^(19|20)\d\d$/.test(x))return[i,'Please enter a 4-digit year.'];
+  if((i.id==='from'||i.id==='to')&&(x.length!==5||!stateOf(x)||$('#'+i.id+'-i').classList.contains('bad')))return[i,'Please enter a valid 5-digit '+name+'.'];
+  if(i.id==='ph'&&digits(x).length!==10)return[i,'Please enter a 10-digit phone number.'];
+  if(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))return[i,'Please enter a valid email.'];
+ }
+}
+$('#qf').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ const bad=check();
+ if(bad){$('#err').textContent=bad[1];bad[0].focus();return}
+ $('#err').textContent='';
+ if(s<2){s++;show();panes[s].querySelector('input').focus();return}
+ const run=document.querySelector('[name=run]:checked').value,tr=document.querySelector('[name=tr]:checked').value,dt=v('dt');
+ const lead={origin:label('from'),destination:label('to'),pickupDate:dt?'Specific date':"I'm Flexible",selectedCalendarDate:dt,
+  firstName:v('fn'),lastName:v('ln'),email:v('em'),phone:v('ph'),vehicles:[{year:v('yr'),make:v('mk'),model:v('md'),runs:run,trailerType:tr}],website:$('#website').value};
+ let ref='';
+ if(live){
+  busy=true;show();
+  try{const r=await fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});const j=await r.json().catch(()=>({}));
+   if(!r.ok){$('#err').textContent=j.error||'Something went wrong. Please call us at (630) 912-6157.';return}
+   ref=j.ref||'';
+  }catch(err){$('#err').textContent="We couldn't send your request. Please check your connection or call us at (630) 912-6157.";return}
+  finally{busy=false;show()}
+ }
+ $('#pv').hidden=live;
+ $('#okh').textContent=`Thank you, ${lead.firstName}! Your request was sent.`;
+ $('#sum').innerHTML=`A real Safe Side agent will call you at <b>${esc(lead.phone)}</b> shortly with your exact price.${ref?` Your reference number is <b>${esc(ref)}</b>.`:''}`;
+ $('#sl').innerHTML=[['Vehicle',`${lead.vehicles[0].year} ${lead.vehicles[0].make} ${lead.vehicles[0].model} (${tr.toLowerCase()} trailer${run==='No'?', not running':''})`],['From',lead.origin],['To',lead.destination],['Pickup',dt||'Flexible'],['Email',lead.email]]
+  .map(([k,x])=>`<div><b>${k}:</b> ${esc(x)}</div>`).join('');
+ s=3;show();$('#quote').scrollIntoView({block:'start'});
+});
+show();
+$('#yr2').textContent=new Date().getFullYear();
+}
+</script>
+</body>
 </html>
