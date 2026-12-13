@@ -2,7 +2,6 @@ import { Routes, Route, } from "react-router-dom";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import CarShipping from "./pages/services/CarShipping";
 import MotorcycleShipping from "./pages/services/MotorcycleShipping";
 import RvTrailerShipping from "./pages/services/RvTrailerShipping";
 import BoatShipping from "./pages/services/Boatshipping";
@@ -10,6 +9,13 @@ import HeavyEquipmentShipping from "./pages/services/HeavyEquipmentShipping";
 import QuotePage from "./components/sections/QuotePage";
 import PrivacyPolicy from "./pages/services/PrivacyPolicy";
 import TermsConditions from "./pages/services/TermsAndConditions";
+
+// The homepage is now the static page in index.html. When the app links to "/",
+// load that page for real instead of rendering the old React homepage.
+function NewHome() {
+  window.location.replace("/" + window.location.search + window.location.hash);
+  return null;
+}
 
 function App() {
   return (
@@ -20,7 +26,7 @@ function App() {
        <Navbar />
 
       <Routes>
-        <Route path="/" element={<CarShipping />} />
+        <Route path="/" element={<NewHome />} />
         <Route path="/services/motorcycle-shipping" element={<MotorcycleShipping />} />
         <Route path="/services/rv-trailer-shipping" element={<RvTrailerShipping />} />
         <Route path="/services/boat-shipping" element={<BoatShipping />} />
