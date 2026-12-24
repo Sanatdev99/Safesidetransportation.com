@@ -45,9 +45,9 @@ function Footer() {
 
               {/* Email - Click to Mail */}
               <li>
-                <a href="mailto:info@sstincofficial.com" className="flex items-center gap-3 hover:text-red-500 transition-colors group">
+                <a href="mailto:info@safesidetransportation.us" className="flex items-center gap-3 hover:text-red-500 transition-colors group">
                   <Mail size={20} className="text-red-600 group-hover:scale-110 transition-transform" />
-                  <span className="text-lg font-bold">sstincofficial.com</span>
+                  <span className="text-lg font-bold break-all">info@safesidetransportation.us</span>
                 </a>
               </li>
             </ul>
