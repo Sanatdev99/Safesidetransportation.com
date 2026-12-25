@@ -95,6 +95,11 @@ input:focus,select:focus{border-color:var(--blue);outline:none}
 .seg label{margin:0;display:grid;place-items:center;min-height:42px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}
 .seg input:checked+label{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .seg input:focus-visible+label{outline:3px solid #8fb0ff}
+.car{border-top:1.5px solid var(--line);margin-top:20px;padding-top:16px}
+.carhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.carhead button,.addcar{background:none;border:0;padding:0 4px;min-height:44px;font:600 15px Inter,sans-serif;color:var(--link);cursor:pointer}
+.carhead button{color:var(--muted)}
+.addcar{margin-top:10px}
 .qnav{display:flex;gap:10px;margin-top:18px}.qnav .btn{flex:1}
 .pane[hidden]{display:none}
 .done{text-align:center;padding:10px 0}
@@ -259,6 +264,8 @@ footer .brand{color:#fff;margin-bottom:14px}
       <div><label>Does it run?</label><div class="seg"><input type="radio" name="run" id="r1" value="Yes" checked><label for="r1">Yes</label><input type="radio" name="run" id="r2" value="No"><label for="r2">No</label></div></div>
       <div><label>Trailer type</label><div class="seg"><input type="radio" name="tr" id="t1" value="Open" checked><label for="t1">Open</label><input type="radio" name="tr" id="t2" value="Enclosed"><label for="t2">Enclosed</label></div></div>
      </div>
+     <div id="cars"></div>
+     <button type="button" class="addcar" id="addcar">+ Add another vehicle</button>
     </div>
     <div class="pane" data-step="1" hidden>
      <div class="f">
@@ -515,9 +522,26 @@ const label=id=>{const p=place[id];return p?[p.city,p.state].filter(Boolean).joi
 const Y=new Date().getFullYear()+1;$('#yrs').innerHTML=Array.from({length:60},(_,i)=>`<option value="${Y-i}">`).join('');
 const opts=(id,a)=>$('#'+id).innerHTML=a.slice(0,400).map(x=>`<option value="${esc(x)}">`).join('');
 fetch('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json').then(r=>r.json()).then(j=>opts('mks',[...new Set(j.Results.map(x=>x.MakeName.trim()))].sort())).catch(()=>{});
-let mt;const models=()=>{clearTimeout(mt);mt=setTimeout(()=>{const y=v('yr'),m=v('mk');if(!/^\d{4}$/.test(y)||!m)return;
- fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(m)}/modelyear/${y}?format=json`).then(r=>r.json()).then(j=>opts('mds',[...new Set(j.Results.map(x=>x.Model_Name))].sort())).catch(()=>{})},400)};
-$('#yr').addEventListener('input',models);$('#mk').addEventListener('input',models);
+const timers={};
+const models=n=>{clearTimeout(timers[n]);timers[n]=setTimeout(()=>{if(!$('#yr'+n))return;const y=v('yr'+n),m=v('mk'+n);if(!/^\d{4}$/.test(y)||!m)return;
+ fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(m)}/modelyear/${y}?format=json`).then(r=>r.json()).then(j=>{if($('#mds'+n))opts('mds'+n,[...new Set(j.Results.map(x=>x.Model_Name))].sort())}).catch(()=>{})},400)};
+const watch=n=>['yr','mk'].forEach(k=>$('#'+k+n).addEventListener('input',()=>models(n)));
+watch('');
+
+/* more vehicles on the same request. The first one's fields have no number; the CRM accepts up to 10. */
+const MAX_CARS=10;let extra=[],carNo=1;
+const carsChanged=()=>{extra.forEach((n,i)=>$('#ct'+n).textContent='Vehicle '+(i+2));$('#addcar').hidden=extra.length+1>=MAX_CARS};
+$('#addcar').onclick=()=>{
+ const n=++carNo,seg=(name,id,a,b)=>`<div class="seg"><input type="radio" name="${name}${n}" id="${id}1-${n}" value="${a}" checked><label for="${id}1-${n}">${a}</label><input type="radio" name="${name}${n}" id="${id}2-${n}" value="${b}"><label for="${id}2-${n}">${b}</label></div>`;
+ $('#cars').insertAdjacentHTML('beforeend',`<div class="car" id="car${n}" role="group" aria-labelledby="ct${n}"><div class="carhead"><span id="ct${n}"></span><button type="button">Remove</button></div><div class="f">
+  <div><label for="yr${n}">Year</label><input id="yr${n}" inputmode="numeric" placeholder="2021" maxlength="4" list="yrs" required></div>
+  <div><label for="mk${n}">Make</label><input id="mk${n}" placeholder="Toyota" list="mks" autocomplete="off" required></div>
+  <div class="full"><label for="md${n}">Model</label><input id="md${n}" placeholder="Camry" list="mds${n}" autocomplete="off" required><datalist id="mds${n}"></datalist></div>
+  <div><label>Does it run?</label>${seg('run','r','Yes','No')}</div><div><label>Trailer type</label>${seg('tr','t','Open','Enclosed')}</div></div></div>`);
+ extra.push(n);watch(n);carsChanged();$('#yr'+n).focus();
+ $(`#car${n} .carhead button`).onclick=()=>{$('#car'+n).remove();extra=extra.filter(x=>x!==n);carsChanged();$('#err').textContent='';$('#addcar').focus()};
+};
+const cars=()=>['',...extra].map(n=>({year:v('yr'+n),make:v('mk'+n),model:v('md'+n),runs:$(`[name=run${n}]:checked`).value,trailerType:$(`[name=tr${n}]:checked`).value}));
 
 /* phone formatting */
 $('#ph').addEventListener('input',e=>{let d=digits(e.target.value);if(d.length===11&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);
@@ -529,7 +553,7 @@ function check(){
  for(const i of panes[s].querySelectorAll('input[required]')){
   const x=i.value.trim(),name=i.labels[0].textContent.replace(/\(.*\)/,'').trim().toLowerCase();
   if(!x)return[i,'Please fill in '+name+'.'];
-  if(i.id==='yr'&&!/^(19|20)\d\d$/.test(x))return[i,'Please enter a 4-digit year.'];
+  if(i.id.startsWith('yr')&&!/^(19|20)\d\d$/.test(x))return[i,'Please enter a 4-digit year.'];
   if((i.id==='from'||i.id==='to')&&(x.length!==5||!stateOf(x)||$('#'+i.id+'-i').classList.contains('bad')))return[i,'Please enter a valid 5-digit '+name+'.'];
   if(i.id==='ph'&&digits(x).length!==10)return[i,'Please enter a 10-digit phone number.'];
   if(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))return[i,'Please enter a valid email.'];
@@ -541,9 +565,9 @@ $('#qf').addEventListener('submit',async e=>{
  if(bad){$('#err').textContent=bad[1];bad[0].focus();return}
  $('#err').textContent='';
  if(s<2){s++;show();panes[s].querySelector('input').focus();return}
- const run=document.querySelector('[name=run]:checked').value,tr=document.querySelector('[name=tr]:checked').value,dt=v('dt');
+ const dt=v('dt');
  const lead={origin:label('from'),destination:label('to'),pickupDate:dt?'Specific date':"I'm Flexible",selectedCalendarDate:dt,
-  firstName:v('fn'),lastName:v('ln'),email:v('em'),phone:v('ph'),vehicles:[{year:v('yr'),make:v('mk'),model:v('md'),runs:run,trailerType:tr}],website:$('#website').value};
+  firstName:v('fn'),lastName:v('ln'),email:v('em'),phone:v('ph'),vehicles:cars(),website:$('#website').value};
  let ref='';
  if(live){
   busy=true;show();
@@ -556,7 +580,7 @@ $('#qf').addEventListener('submit',async e=>{
  $('#pv').hidden=live;
  $('#okh').textContent=`Thank you, ${lead.firstName}! Your request was sent.`;
  $('#sum').innerHTML=`A real Safe Side agent will call you at <b>${esc(lead.phone)}</b> shortly with your exact price.${ref?` Your reference number is <b>${esc(ref)}</b>.`:''}`;
- $('#sl').innerHTML=[['Vehicle',`${lead.vehicles[0].year} ${lead.vehicles[0].make} ${lead.vehicles[0].model} (${tr.toLowerCase()} trailer${run==='No'?', not running':''})`],['From',lead.origin],['To',lead.destination],['Pickup',dt||'Flexible'],['Email',lead.email]]
+ $('#sl').innerHTML=[...lead.vehicles.map((c,i)=>[lead.vehicles.length>1?'Vehicle '+(i+1):'Vehicle',`${c.year} ${c.make} ${c.model} (${c.trailerType.toLowerCase()} trailer${c.runs==='No'?', not running':''})`]),['From',lead.origin],['To',lead.destination],['Pickup',dt||'Flexible'],['Email',lead.email]]
   .map(([k,x])=>`<div><b>${k}:</b> ${esc(x)}</div>`).join('');
  s=3;show();$('#quote').scrollIntoView({block:'start'});
 });
