@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/get-quote",
+      "destination": "/#quote",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
