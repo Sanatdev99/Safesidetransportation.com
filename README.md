@@ -1,83 +1,53 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# Safe Side Transportation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing and booking website for a US auto transport company. Customers can learn about each shipping service and request a quote in a few steps.
 
-Currently, two official plugins are available:
+**Live site:** [safesidetransportation.us](https://safesidetransportation.us)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Multi-step quote form**: customers can add several vehicles to one request
+- **Vehicle lookup**: make and model lists come from the NHTSA vPIC API, so customers pick real vehicles instead of typing them
+- **Address autocomplete**: pickup and delivery locations use Mapbox geocoding
+- **CRM integration**: quote requests are sent straight to the company's CRM
+- **Service pages**: car, motorcycle, RV and trailer, boat and heavy equipment shipping
+- **Trust sections**: how it works, recently delivered vehicles, average rates, testimonials and FAQ
+- **Responsive design**: works on phones, tablets and desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Swiper and Lucide icons
+- Deployed on Vercel
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  components/
+    layout/     Navbar, footer, mobile menu, services dropdown
+    sections/   Hero, quote form, how it works, rates, FAQ, testimonials
+  pages/
+    services/   One page per shipping service, plus legal pages
+  routes/       App routes
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Run locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
-=======
-# 
-Safe Side Transportation is a modern web application built to help people ship their vehicles nationwide with trust, transparency, and ease. 
-From cars and motorcycles to RVs, boats, and heavy equipment — our platform makes it simple to request quotes, understand costs, and book reliable transport. --- ## ✨ What This Site Offers - **Clear service pages**: Car, Motorcycle, RV & Trailer, Boat, and Heavy Equipment shipping.
-- **Step‑by‑step guidance**: “How It Works” section explains the process in plain language. 
-- **Real examples**: Delivered vehicles with routes and prices to build trust. - **Transparent pricing**: Average rates and timelines so customers know what to expect. - **Helpful answers**: FAQ sections tailored to each service. 
---- ## 🛠 Tech Stack - **React + TypeScript** — for a scalable, maintainable frontend.
-- **Vite** — fast build tool for modern web apps. - **TailwindCSS** — utility‑first styling for responsive design. 
-- **React Router** — smooth navigation across service pages.
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## Author
+
+Built by [Sanat Abdalov](https://www.linkedin.com/in/sanat-abdalov-03b488192), a frontend developer with 6+ years in US auto transport. Portfolio: [sanatdev99.github.io](https://sanatdev99.github.io)
